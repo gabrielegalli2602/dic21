@@ -2,11 +2,12 @@ package dic21_esercizio;
 
 public class Docente extends Persona {
 	
-	private int materia;
+	private int annoNascita, materia;
 	private static final String[] materie = {"italiano", "matematica", "geometria", "storia", "geografia", "scienze", "inglese", "arte", "musica", "educazione fisica", "religione"};
 	
 	public Docente(String nome, String cognome, int annoNascita, int materia) {
-		super(nome, cognome, annoNascita);
+		super(nome, cognome);
+		if (controlloAN(annoNascita)) {setAnnoNascita(annoNascita);}
 		if (controlloMateria(materia)) {setMateria(materia);}
 	}
 	
@@ -14,6 +15,9 @@ public class Docente extends Persona {
 		if (2026-annoNascita>=30 && 2026-annoNascita<=60) return true;
 		return false;
 	}
+	
+	protected void setAnnoNascita(int annoNascita) {this.annoNascita = annoNascita;}
+	public int getAnnoNascita() {return annoNascita;}
 	
 	public boolean controlloMateria(int materia) {
 		boolean esito = false;

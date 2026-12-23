@@ -69,10 +69,10 @@ public class Scuola {
 				char sezione;
 				boolean errSZ;
 				do {
-					System.out.print("Inserisci la sezione della classe [A, B, C, D, E, F]: ");
+					System.out.print("Inserisci la sezione della classe [A, B, C, D]: ");
 					sezione = testi.nextLine().toUpperCase().charAt(0);
 					switch(sezione) {
-					case 'A','B','C','D','E','F':
+					case 'A','B','C','D':
 						errSZ = false;
 						break;
 					default:
@@ -145,26 +145,47 @@ public class Scuola {
 				break;
 			
 			case 4:
-				System.out.println("LISTA STUDENTI:");
-				for (Studente stud : studenti) {
-					stud.display();
+				switch(studenti.size()) {
+				case 0:
+					System.out.println("LA LISTA STUDENTI E' VUOTA");
+					break;
+				default:
+					System.out.println("LISTA STUDENTI:");
+					for (Studente stud : studenti) {
+						stud.display();
+					}
+					break;
 				}
 				break;
-			
+				
 			case 5:
-				System.out.println("LISTA DOCENTI:");
-				for (Docente doc : docenti) {
-					doc.display();
+				switch(docenti.size()) {
+				case 0:
+					System.out.println("LA LISTA DOCENTI E' VUOTA");
+					break;
+				default:
+					System.out.println("LISTA DOCENTI:");
+					for (Docente doc : docenti) {
+						doc.display();
+					}
+					break;
 				}
 				break;
 			
 			case 6:
-				System.out.println("LISTA SOCI CLUB:");
-				for (SocioClub soc : sociClub) {
-					soc.display();
+				switch(sociClub.size()) {
+				case 0:
+					System.out.println("LA LISTA SOCI E' VUOTA");
+					break;
+				default:
+					System.out.println("LISTA SOCI CLUB:");
+					for (SocioClub soc : sociClub) {
+						soc.display();
+					}
+					break;
 				}
 				break;
-			
+				
 			case 7:
 				System.out.println("Programma terminato.");
 				break;

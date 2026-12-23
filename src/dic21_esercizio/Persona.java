@@ -3,12 +3,12 @@ package dic21_esercizio;
 public abstract class Persona {
 	
 	private String nome, cognome;
-	private int annoNascita;
+	//private int annoNascita;
 	
-	public Persona(String nome, String cognome, int annoNascita) {
+	public Persona(String nome, String cognome/*, int annoNascita*/) {
 		setNome(nome);
 		setCognome(cognome);
-		if (controlloAN(annoNascita)) {setAnnoNascita(annoNascita);}
+		//if (controlloAN(annoNascita)) {setAnnoNascita(annoNascita);}
 	}
 	
 	public Persona() {}
@@ -20,12 +20,12 @@ public abstract class Persona {
 	public String getCognome() {return cognome;}
 	
 	protected abstract boolean controlloAN(int annoNascita);
-	
-	private void setAnnoNascita(int annoNascita) {this.annoNascita = annoNascita;}
-	public int getAnnoNascita() {return annoNascita;}
+		
+	protected abstract void setAnnoNascita(int annoNascita);
+	public abstract int getAnnoNascita();
 	
 	public void display() {
-		System.out.println(getNome()+" "+getCognome()+" "+getAnnoNascita());
+		System.out.println(getNome()+" "+getCognome());
 	}
 	
 	

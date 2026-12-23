@@ -2,13 +2,14 @@ package dic21_esercizio;
 
 public class Studente extends Persona implements Certificato {
 	
-	private int classe, annoCertificato;
+	private int annoNascita, classe, annoCertificato;
 	private char sezione;
 	private String matricola, cognomeDoc;
 
 	public Studente(String nome, String cognome, int annoNascita, int classe, char sezione, int progressivo, int annoCertificato, String cognomeDoc) {
 		
-		super(nome, cognome, annoNascita);
+		super(nome, cognome);
+		if (controlloAN(annoNascita)) {setAnnoNascita(annoNascita);}
 		setClasse(classe);
 		setSezione(sezione);
 		setMatricola(annoNascita, sezione, progressivo);
@@ -21,6 +22,9 @@ public class Studente extends Persona implements Certificato {
 	
 	protected boolean controlloAN(int annoNascita) {if (2026-annoNascita>=5 && 2026-annoNascita<=13) return true; return false;}
 	
+	protected void setAnnoNascita(int annoNascita) {this.annoNascita = annoNascita;}
+	public int getAnnoNascita() {return annoNascita;}
+	
 	private void setClasse(int classe) {this.classe = classe;}
 	public int getClasse() {return classe;}
 	
@@ -28,10 +32,10 @@ public class Studente extends Persona implements Certificato {
 	public char getSezione() {return sezione;}
 	
 	private void setMatricola(int annoNascita, char sezione, int progressivo) {
-		String numero = "" + progressivo; // trasformo il numero in testo
-		if (progressivo < 100) {numero = "0" + numero;} // 88 -> 088
-		if (progressivo < 10) {numero = "0" + numero;} // 7 -> 007
-		this.matricola = (annoNascita - 2000) + numero + sezione; // 2018 -> 18, quindi 18088B
+		String numero = "" + progressivo;
+		if (progressivo < 100) {numero = "0" + numero;}
+		if (progressivo < 10) {numero = "0" + numero;}
+		this.matricola = (annoNascita - 2000) + numero + sezione;
 	}
 	public String getMatricola() {return matricola;}
 	
@@ -42,6 +46,6 @@ public class Studente extends Persona implements Certificato {
 	
 	@Override
 	public void display() {
-		System.out.println(getMatricola()+" "+getNome()+" "+getCognome()+" "+getAnnoNascita()+" "+getClasse()+"° "+getSezione());
+		System.out.println(getMatricola()+" "+getNome()+" "+getCognome()+" "+getAnnoNascita()+" "+getClasse()+"° "+getSezione()+" "+getMedico());
 	}
 }
