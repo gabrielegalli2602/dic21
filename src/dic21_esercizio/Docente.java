@@ -52,6 +52,11 @@ public class Docente extends Persona {
 	
 	@Override
 	public void display() {
-		System.out.println(getNome()+" "+getCognome()+" "+getAnnoNascita()+" "+materie[getMateria()]);
+		System.out.println("*---------------------------------------------------------*");
+		System.out.println("NOME: "+getNome());
+		System.out.println("COGNOME: "+getCognome());
+		System.out.println("ANNO DI NASCITA: "+getAnnoNascita());
+		System.out.println("MATERIA D'INSEGNAMENTO: "+materie[getMateria()]);
+		System.out.println("*---------------------------------------------------------*");
 	}
 }

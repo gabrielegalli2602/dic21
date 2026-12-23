@@ -24,7 +24,12 @@ public class SocioClub implements Certificato{
 	public String getMedico() {return cognomeDoc;}
 	
 	public void display() {
-		System.out.println(getNome()+" "+getCognome()+" "+getAnnoCertificato()+" "+getMedico());
+		System.out.println("*---------------------------------------------------------*");
+		System.out.println("NOME: "+getNome());
+		System.out.println("COGNOME: "+getCognome());
+		System.out.println("ANNO RILASCIO CERTIFICATO MEDICO: "+getAnnoCertificato());
+		System.out.println("COGNOME MEDICO: "+getMedico());
+		System.out.println("*---------------------------------------------------------*");
 	}
 
 }

@@ -46,6 +46,15 @@ public class Studente extends Persona implements Certificato {
 	
 	@Override
 	public void display() {
-		System.out.println(getMatricola()+" "+getNome()+" "+getCognome()+" "+getAnnoNascita()+" "+getClasse()+"° "+getSezione()+" "+getAnnoCertificato()+" "+getMedico());
+		System.out.println("*---------------------------------------------------------*");
+		System.out.println("MATRICOLA: "+getMatricola());
+		System.out.println("NOME: "+getNome());
+		System.out.println("COGNOME: "+getCognome());
+		System.out.println("ANNO DI NASCITA: "+getAnnoNascita());
+		System.out.println("CLASSE: "+getClasse());
+		System.out.println("SEZIONE: "+getSezione());
+		System.out.println("ANNO RILASCIO CERTIFICATO MEDICO: "+getAnnoCertificato());
+		System.out.println("COGNOME MEDICO: "+getMedico());
+		System.out.println("*---------------------------------------------------------*");
 	}
 }
