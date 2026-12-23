@@ -48,7 +48,7 @@ public class Scuola {
 				nome = testi.nextLine();
 				System.out.print("Inserisci il cognome dello studente [Esempio: Rossi]: ");
 				cognome = testi.nextLine();
-				System.out.print("Inserisci l'anno di nascita dello studente [validi: 2021 - 2013]: ");
+				System.out.print("Inserisci l'anno di nascita dello studente [validi: 2013 - 2021]: ");
 				annoNascita = numeri.nextInt();
 				if (!persS.controlloAN(annoNascita)) {
 					System.out.println("Età non valida per iscrivere lo studente.");
