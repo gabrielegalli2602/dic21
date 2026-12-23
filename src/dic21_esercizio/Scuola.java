@@ -43,12 +43,17 @@ public class Scuola {
 					progressivo = 1;
 				}
 				
+				Persona persS = new Studente();
 				System.out.print("Inserisci il nome dello studente [Esempio: Mario]: ");
 				nome = testi.nextLine();
 				System.out.print("Inserisci il cognome dello studente [Esempio: Rossi]: ");
 				cognome = testi.nextLine();
 				System.out.print("Inserisci l'anno di nascita dello studente [validi: 2021 - 2013]: ");
 				annoNascita = numeri.nextInt();
+				if (!persS.controlloAN(annoNascita)) {
+					System.out.println("Età non valida per iscrivere lo studente.");
+					break;
+				}
 				
 				int classe;
 				boolean errCL;
@@ -103,12 +108,17 @@ public class Scuola {
 				break;
 			
 			case 2:
+				Persona persD = new Docente();
 				System.out.print("Inserisci il nome del docente [Esempio: Mario]: ");
 				nome = testi.nextLine();
 				System.out.print("Inserisci il cognome del docente [Esempio: Rossi]: ");
 				cognome = testi.nextLine();
 				System.out.print("Inserisci l'anno di nascita del docente [accettati: 1966 - 1996]: ");
 				annoNascita = numeri.nextInt();
+				if (!persD.controlloAN(annoNascita)) {
+					System.out.println("Età non valida per insegnare.");
+					break;
+				}	
 				
 				System.out.println("MATERIE DELLA SCUOLA PRIMARIA");
 				Docente.stampaMaterie();
@@ -116,14 +126,12 @@ public class Scuola {
 				int materia = numeri.nextInt();
 				
 				Docente docente = new Docente(nome, cognome, annoNascita, materia);
-				if (!docente.controlloAN(annoNascita)) {
-					System.out.println("Età non valida per insegnare");
-				}	else if(!docente.controlloMateria(materia)) {
+				if(!docente.controlloMateria(materia)) {
 						System.out.println("Materia sconosciuta.");
-					}	else {
-							System.out.println("Docente aggiunto con successo!");
-							docenti.add(docente);
-						}
+				}	else {
+						System.out.println("Docente aggiunto con successo!");
+						docenti.add(docente);
+					}
 				break;
 				
 			case 3:

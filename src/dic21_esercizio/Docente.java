@@ -11,6 +11,8 @@ public class Docente extends Persona {
 		if (controlloMateria(materia)) {setMateria(materia);}
 	}
 	
+	public Docente() {}
+	
 	protected boolean controlloAN(int annoNascita) {
 		if (2026-annoNascita>=30 && 2026-annoNascita<=60) return true;
 		return false;
