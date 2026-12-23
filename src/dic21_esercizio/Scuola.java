@@ -87,8 +87,14 @@ public class Scuola {
 					}
 				}while(errSZ);
 				
-				System.out.print("Inserisci l'anno di rilascio del certificato medico [valido: 2024 - 2026]: ");
-				annoCertificato = numeri.nextInt();
+				do {
+					System.out.print("Inserisci l'anno di rilascio del certificato medico [valido: 2024 - 2026]: ");
+					annoCertificato = numeri.nextInt();
+					if (2026-annoCertificato>2 || annoCertificato>2026) {
+						System.out.println("Ci dispiace, ma per usufruire della palestra c'è bisogno di un certificato valido. Ritenti con un valore valido.");
+					}
+				}	while(2026-annoCertificato>2 || annoCertificato>2026);
+				
 				System.out.print("Inserisci il cognome del dottore che ha rilasciato il certificato medico: ");
 				cognomeDoc = testi.nextLine();
 				
@@ -139,17 +145,19 @@ public class Scuola {
 				nome = testi.nextLine();
 				System.out.print("Inserisci il cognome del socio del club [Esempio: Rossi]: ");
 				cognome = testi.nextLine();
-				System.out.print("Inserisci l'anno di rilascio del certificato medico [valido: 2024 - 2026]: ");
-				annoCertificato = numeri.nextInt();
+				do {
+					System.out.print("Inserisci l'anno di rilascio del certificato medico [valido: 2024 - 2026]: ");
+					annoCertificato = numeri.nextInt();
+					if (2026-annoCertificato>2 || annoCertificato>2026) {
+						System.out.println("Ci dispiace, ma per usufruire della palestra c'è bisogno di un certificato valido. Ritenti con un valore valido.");
+					}
+				}	while(2026-annoCertificato>2 || annoCertificato>2026);
+				
 				System.out.print("Inserisci il cognome del dottore che ha rilasciato il certificato medico: ");
 				cognomeDoc = testi.nextLine();
 				SocioClub socio = new SocioClub(nome, cognome, annoCertificato, cognomeDoc);
-				if (2026-annoCertificato>2) {
-					System.out.println("Ci dispiace, ma per usufruire della palestra c'è bisogno di un certificato valido. Pertanto l'iscrizione non è andata a buon termine");
-				}	else {
-						System.out.println("Socio del club di pallavolo aggiunto con successo!");
-						sociClub.add(socio);
-					}
+				System.out.println("Socio del club di pallavolo aggiunto con successo!");
+				sociClub.add(socio);
 				break;
 			
 			case 4:
